@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090817"><meta name="description" content="NovaRide - تنقّل وتوصيل بأمان وسعر عادل"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"><title>NovaRide | تنقّل بأمان</title>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><div class="brand"><div class="logo">N<span>R</span></div><div><b>NovaRide</b><small>رحلتك بأمان.. في كل مكان</small></div></div><div class="top-actions"><button class="icon-btn" id="authBtn" aria-label="تسجيل الدخول">♙</button><button class="icon-btn" id="notifyBtn" aria-label="الإشعارات">♧</button><button class="icon-btn" id="menuBtn" aria-label="القائمة">☰</button></div></header>
+<main>
+<section class="map-wrap"><div class="map-grid"><div class="road r1"></div><div class="road r2"></div><div class="road r3"></div><div class="road r4"></div><div class="water"></div><span class="map-label l1">الإسكندرية</span><span class="map-label l2">شارع أبو قير</span><span class="map-label l3">محطة الرمل</span><span class="map-label l4">سيدي جابر</span><div class="route-line"></div><div class="pin start">●<small>موقعي</small></div><div class="pin end">◆<small>الوجهة</small></div><div class="map-status" id="mapStatus">الخريطة التوضيحية · فعّل الموقع لتحديد مكانك</div></div><div class="map-tools"><button class="map-btn" id="locateBtn" title="تحديد موقعي">◎</button><button class="map-btn" id="zoomBtn" title="تكبير الخريطة">＋</button></div></section>
+<section class="content">
+<div class="welcome-row"><div><span class="muted">أهلاً بيك في</span><h1>مشوارك الجاي؟</h1></div><span class="secure-pill">♢ رحلة آمنة</span></div>
+<div class="service-grid"><button class="service-card active" data-service="ride"><span class="service-icon">🚘</span><b>رحلات المدينة</b><small>سيارة أو موتوسيكل</small></button><button class="service-card" data-service="delivery"><span class="service-icon">📦</span><b>مندوب توصيل</b><small>طرود ومشتريات</small></button><button class="service-card" data-service="freight"><span class="service-icon">🚚</span><b>الشحن</b><small>نقل أغراض وأثاث</small></button><button class="service-card" data-service="travel"><span class="service-icon">🚌</span><b>السفر</b><small>بين المدن والمحافظات</small></button></div>
+<div class="panel"><label class="field-label" for="destination">رايح فين؟</label><div class="destination"><span>⌕</span><input id="destination" placeholder="اكتب وجهتك أو اختار مكاناً" autocomplete="off"><button id="clearDestination" aria-label="مسح">×</button></div><div class="saved-places"><button class="place" data-place="موقعي الحالي"><span>⌖</span><span><b>موقعي الحالي</b><small id="currentLocation">حدد موقع الانطلاق</small></span><em>›</em></button><button class="place" data-place="City Centre Alexandria"><span>▦</span><span><b>City Centre Alexandria</b><small>مكان محفوظ تجريبياً</small></span><em>›</em></button></div></div>
+<div class="section-head"><h2>اختار نوع المركبة</h2><button class="text-btn" id="fareInfo">كيف نحسب السعر؟</button></div>
+<div class="vehicle-list" id="vehicleList"><button class="vehicle selected" data-vehicle="motorcycle" data-price="35"><span class="vehicle-emoji">🏍️</span><b>موتوسيكل</b><small>اقتصادي وأسرع</small><strong>من ٣٥ ج.م</strong></button><button class="vehicle" data-vehicle="car" data-price="65"><span class="vehicle-emoji">🚗</span><b>سيارة عادية</b><small>راحة يومية</small><strong>من ٦٥ ج.م</strong></button><button class="vehicle" data-vehicle="van" data-price="95"><span class="vehicle-emoji">🚐</span><b>ميكروباص</b><small>للمجموعات</small><strong>من ٩٥ ج.م</strong></button><button class="vehicle" data-vehicle="vip" data-price="140"><span class="vehicle-emoji">🚘</span><b>VIP مريحة</b><small>راحة وفخامة</small><strong>من ١٤٠ ج.م</strong></button></div>
+<div class="section-head"><h2>نوع الرحلة</h2></div><div class="trip-types"><button class="trip-type selected" data-trip="quick"><b>⚡ سريعة</b><small>اقتصادية</small></button><button class="trip-type" data-trip="comfort"><b>✦ مريحة</b><small>راحة أعلى</small></button><button class="trip-type" data-trip="scheduled"><b>◷ حجز مسبق</b><small>حدد موعدك</small></button></div>
+<div class="panel offer-panel"><div><span class="muted">السعر التقديري</span><div class="fare" id="fare">٣٥ <small>ج.م</small></div><small class="muted" id="fareNote">السعر النهائي يتحدد بعد إدخال الوجهة والمسافة</small></div><button class="outline-btn" id="offerBtn">اقترح سعرك</button></div>
+<div class="panel schedule-panel hidden" id="schedulePanel"><label>موعد الرحلة</label><input type="datetime-local" id="scheduleTime"></div>
+<div class="action-row"><button class="primary-btn" id="bookBtn">اعرض السائقين المتاحين <span>←</span></button><button class="secondary-btn" id="shareBtn">مشاركة</button></div>
+<div class="quick-links"><button data-modal="safety">♢<small>مركز الأمان</small></button><button data-modal="support">☏<small>الدعم الفني</small></button><button data-modal="ai">✧<small>مساعد AI</small></button><button data-modal="driver">＋<small>انضم كسائق</small></button></div>
+</section>
+</main>
+<nav class="bottom-nav"><button class="nav-item active" data-tab="home">⌂<small>الرئيسية</small></button><button class="nav-item" data-tab="trips">◷<small>رحلاتي</small></button><button class="nav-item center" data-tab="book">＋<small>احجز الآن</small></button><button class="nav-item" data-tab="chat">▢<small>المحادثات</small></button><button class="nav-item" data-tab="account">♙<small>حسابي</small></button></nav>
+</div>
+<div class="modal-backdrop hidden" id="modalBackdrop"><section class="modal"><button class="close" id="closeModal">×</button><div id="modalContent"></div></section></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
